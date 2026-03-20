@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عيد سعيد - Omar ProCode</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+body {
+  background: linear-gradient(to bottom, #40E0D0, #2F4F4F);
+  font-family: 'Arial', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  margin: 0;
+}
+
+header {
+  background: #1C1C50;
+  color: #FFD700;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+header img {
+  height: 80px;
+  width: 80px;
+  border-radius: 50%;
+}
+header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+
+footer {
+  background: #1C1C50;
+  color: #FFD700;
+  text-align: center;
+  padding: 10px;
+  font-size: 0.9rem;
+  margin-top: auto;
+}
+
+.card {
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+  overflow: hidden;
+  width: 100%;
+  max-width: 500px;
+  background-color: rgba(255, 255, 255, 0.95);
+  margin: 50px auto;
+  transition: transform 0.3s;
+}
+.card:hover {
+  transform: translateY(-5px);
+}
+.card img {
+  width: 100%;
+  border-bottom: 1px solid #ddd;
+}
+
+h2 {
+  color: #FF4500;
+  font-weight: bold;
+}
+
+.btn-send {
+  background: #008B8B;
+  color: white;
+  font-weight: bold;
+  transition: all 0.3s;
+  margin-bottom: 10px;
+}
+.btn-send:hover {
+  background: #20B2AA;
+}
+
+.btn-subscribe {
+  background: #FF4500;
+  color: #fff;
+  font-weight: bold;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+  margin-top: 10px;
+}
+.btn-subscribe:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+
+.btn-subscribe-new {
+  background: #FFD700;
+  color: #1C1C50;
+  font-weight: bold;
+  margin-top: 10px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.btn-subscribe-new:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+
+#greetingCard {
+  display: none;
+  text-align: center;
+  padding: 20px;
+}
+#greetingCard img {
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  margin-top: 20px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>عيد سعيد - Omar ProCode</h1>
+  </div>
+  <div>
+    <img src="Gemini_Generated_Logo.png" alt="Logo">
+  </div>
+</header>
+
+<div class="card p-4 shadow" id="formCard">
+  <img src="Gemini_Generated_Image_9olhf49olhf49olh.png" alt="عيد مبارك">
+  <h2 class="mt-3 text-center">أرسل تهنئتك بالعيد</h2>
+  
+  <form id="greetingForm">
+    <div class="mb-3 mt-3">
+      <label for="message" class="form-label">كلامك للتهنئة</label>
+      <textarea class="form-control" id="message" name="message" rows="3" required></textarea>
+    </div>
+    <div class="mb-3">
+      <label for="name" class="form-label">اسمك</label>
+      <input type="text" class="form-control" id="name" name="name" required>
+    </div>
+    <input type="hidden" name="_subject" value="تهنئة بالعيد!">
+
+    <!-- Dropdown لاختيار الفورم -->
+    <select class="form-select mb-3" id="formSelect">
+      <option value="xaqpvzpp">فورم 1</option>
+      <option value="mwvrydkk">فورم 2</option>
+      <option value="xjgalqvw">فورم 3</option>
+    </select>
+
+    <button type="button" class="btn btn-send w-100" onclick="submitSelectedForm()">أرسل التهنئة</button>
+  </form>
+
+  <a href="https://www.youtube.com/@OmarProCode-111" target="_blank" class="btn btn-subscribe w-100">
+    اشترك في القناة 🎥
+  </a>
+  <a href="https://www.youtube.com/@OmarProCode-111" target="_blank" class="btn btn-subscribe-new w-100">
+    اشترك الآن ⭐
+  </a>
+</div>
+
+<div class="card shadow" id="greetingCard">
+  <h2>عيد سعيد يا <span id="displayName"></span>!</h2>
+  <p class="fs-5 mt-3" id="displayMessage"></p>
+  <img src="Gemini_Generated_Image_54b62054b62054b6.png" alt="عيد سعيد">
+  <p class="text-secondary mt-2">تم إرسال رسالتك وسيتم استلامها في الإيميل 🎉</p>
+</div>
+
+<footer>
+  تصفح موقعنا لمزيد من التهاني والرسائل الاحترافية 🎉
+</footer>
+
+<script>
+function submitSelectedForm() {
+  const name = document.getElementById("name").value;
+  const message = document.getElementById("message").value;
+  const formId = document.getElementById("formSelect").value;
+
+  if (!name || !message) {
+    alert("رجاءً املأ جميع الحقول!");
+    return;
+  }
+
+  // عرض التهنئة
+  document.getElementById("displayName").textContent = name;
+  document.getElementById("displayMessage").textContent = message;
+  document.getElementById("formCard").style.display = "none";
+  document.getElementById("greetingCard").style.display = "block";
+
+  // إرسال البيانات للفورم المختار
+  const url = `https://formspree.io/f/${formId}`;
+  fetch(url, {
+    method: "POST",
+    body: new FormData(document.getElementById("greetingForm"))
+  }).then(() => console.log(`تم الإرسال على الفورم ${formId}`));
+}
+</script>
+
+</body>
+</html>
